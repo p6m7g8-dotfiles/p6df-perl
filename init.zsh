@@ -61,12 +61,13 @@ p6df::modules::perl::langs() {
   p6_run_dir "$P6_DFZ_SRC_DIR/tokuhirom/plenv" p6_git_cli_pull_rebase_autostash_ff_only
   p6_run_dir "$P6_DFZ_SRC_DIR/tokuhirom/Perl-Build" p6_git_cli_pull_rebase_autostash_ff_only
 
-  # nuke the old one
-  local previous=$(p6df::modules::perl::plenv::latest::installed)
-  plenv uninstall -f "$previous"
-
   # get the shiny one
   local latest=$(p6df::modules::perl::plenv::latest)
+  # nuke the old one
+  local previous=$(p6df::modules::perl::plenv::latest::installed)
+  if [[ -n "$previous" && "$previous" != "$latest" ]]; then
+    plenv uninstall -f "$previous"
+  fi
   plenv install "$latest"
   plenv global "$latest"
   plenv rehash
